@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Admin Dashboard - NIT Goa Hostel Complaints</title>
+  <style>
+    body { background: #f6f8fd; font-family: 'Segoe UI', Arial, sans-serif; margin:0; padding:0; }
+    .container { max-width:1000px;margin:34px auto;background:#fff;border-radius:16px;padding:30px 18px;
+      box-shadow:0 4px 28px #d9eafd23; border:1.5px solid #dde5fa;}
+    h2 { text-align:center; color:#2167d9; }
+    table { width:100%;border-collapse:collapse;margin-top:18px;}
+    th,td { padding:9px 7px; text-align:left; border-bottom:1px solid #e5eef7;}
+    th { color:#19396c; background:#f3f8fd;}
+    tr:nth-child(even) { background:#f7fbfe; }
+    tr:hover { background:#e2f2ff; }
+    select.status-dd { padding:6px 14px; border-radius:5px; font-weight:bold;}
+    button.update-btn {background:#2675e8;color:#fff;border:none;border-radius:5px;padding:7px 17px; cursor:pointer;}
+    button.update-btn:disabled {background:#afb6c9; cursor:default;}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>All Complaints - Admin Controls</h2>
+
+    <!-- FILTER BLOCK (place above your table) -->
+    <div style="margin-bottom:20px;display:flex;gap:20px;align-items:center;">
+      <label for="hostel-filter"><b>Hostel:</b></label>
+      <select id="hostel-filter" style="padding:5px 10px;">
+        <option value="">All Hostels</option>
+        <option value="Boys hostel">Boys Hostel</option>
+        <option value="Girls hostel">Girls Hostel</option>
+      </select>
+      <label for="facility-filter"><b>Facility:</b></label>
+      <select id="facility-filter" style="padding:5px 10px;">
+        <option value="">All Facilities</option>
+        <option value="Laundry">Laundry</option>
+        <option value="Mess">Mess</option>
+        <option value="Electricity">Electricity</option>
+        <option value="WiFi">WiFi</option>
+        <option value="Water">Water</option>
+      </select>
+      <label for="status-filter"><b>Status:</b></label>
+      <select id="status-filter" style="padding:5px 10px;">
+        <option value="">All Statuses</option>
+        <option value="pending">Pending</option>
+        <option value="in progress">In Progress</option>
+        <option value="resolved">Resolved</option>
+      </select>
+    </div>
+
+    <table id="complaints-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Name</th>
+          <th>Hostel</th>
+          <th>Room</th>
+          <th>Facility</th>
+          <th>Status</th>
+          <th>Details</th>
+          <th>Upvotes</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="body"></tbody>
+    </table>
+  </div>
+
+<script>
+let allComplaints = [];
+
+// Render complaints table
+function renderTable(data){
+  const body = document.getElementById('body');
+  body.innerHTML = '';
+  data.forEach(c=>{
+    const upvoteCount = c.upvotes ? c.upvotes.length : (c.upvoteCount || 0);
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${new Date(c.createdAt).toLocaleString()}</td>
+      <td>${c.userName||''}</td>
+      <td>${c.hostel||''}</td>
+      <td>${c.room||''}</td>
+      <td>${c.type||''}</td>
+      <td>
+        <select class="status-dd">
+          <option value="pending"${c.status==="pending"?" selected":""}>pending</option>
+          <option value="in progress"${c.status==="in progress"?" selected":""}>in progress</option>
+          <option value="resolved"${c.status==="resolved"?" selected":""}>resolved</option>
+        </select>
+      </td>
+      <td>${c.details||''}</td>
+      <td>${upvoteCount}</td>
+      <td><button class="update-btn">Update Status</button></td>
+    `;
+    setTimeout(()=>{
+      const dd = tr.querySelector('.status-dd');
+      const btn = tr.querySelector('.update-btn');
+      btn.onclick = () => {
+        btn.disabled = true;
+        fetch('/admin/update_status',{
+          method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({id:c._id,status:dd.value})
+        }).then(r=>r.text()).then(t=>{
+          btn.disabled=false;
+          btn.textContent = "Updated!";
+          setTimeout(()=>{btn.textContent='Update Status';},1200);
+        });
+      };
+    },0);
+    body.appendChild(tr);
+  });
+}
+
+// Fetch and sort complaints by upvotes
+fetch('/admin/complaints')
+  .then(r=>r.json())
+  .then(data => {
+    data.sort((a, b) => {
+      const aCount = a.upvotes ? a.upvotes.length : (a.upvoteCount || 0);
+      const bCount = b.upvotes ? b.upvotes.length : (b.upvoteCount || 0);
+      return bCount - aCount;
+    });
+    allComplaints = data;
+    renderTable(allComplaints);
+  });
+
+// Filtering logic
+function applyFilters() {
+  const hostel = document.getElementById('hostel-filter').value;
+  const facility = document.getElementById('facility-filter').value;
+  const status = document.getElementById('status-filter').value;
+  let filtered = allComplaints;
+  if (hostel) filtered = filtered.filter(c => c.hostel === hostel);
+  if (facility) filtered = filtered.filter(c => c.type === facility);
+  if (status) filtered = filtered.filter(c => c.status === status);
+  renderTable(filtered);
+}
+
+document.getElementById('hostel-filter').addEventListener('change', applyFilters);
+document.getElementById('facility-filter').addEventListener('change', applyFilters);
+document.getElementById('status-filter').addEventListener('change', applyFilters);
+</script>
+
+<!-- Notice board block and homepage button stay as you already have them -->
+
+<div style="background:#fffceb;border:2px solid #f5e282;border-radius:12px;padding:16px 16px 15px 16px;box-shadow:0 2px 18px #eeeac1;margin-bottom:24px;max-width:650px;margin-left:auto;margin-right:auto;text-align:left;">
+  <h3 style="color:#caa501;margin-top:0;letter-spacing:0.02em;">📝 Edit Homepage Notice Board</h3>
+  <form id="noticeForm" style="margin-bottom:6px;">
+    <textarea id="noticeMsg" placeholder="Type notice here..." style="width:95%; min-height:50px;" required></textarea>
+    <button type="submit" style="margin-top:6px;font-weight:600;">Update Notice</button>
+  </form>
+  <div id="updateMsg" style="color:green;margin-top:5px;font-size:1em;"></div>
+  <div><b>Current Notice:</b> 
+  <span id="currentNotice" style="color:#555"></span>
+  <br>
+  <span id="noticeTime" style="color:#ad950f;font-size:0.97em;"></span>
+</div>
+
+<script>
+fetch('/notice').then(res=>res.json()).then(data=>{
+  document.getElementById('currentNotice').textContent = data.message || "No notices yet.";
+});
+document.getElementById('noticeForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const msg=document.getElementById('noticeMsg').value;
+  fetch('/notice', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({message:msg})
+  })
+    .then(r=>r.text()).then(t=>{
+      document.getElementById('updateMsg').textContent = t;
+      document.getElementById('noticeMsg').value = "";
+      setTimeout(()=>{
+        fetch('/notice').then(r=>r.json()).then(data=>{
+          document.getElementById('currentNotice').textContent = data.message || "No notices yet.";
+          document.getElementById('updateMsg').textContent='';
+        });
+      },1800);
+    });
+});
+</script>
+<button onclick="window.location.href='home.html'"
+  style="background:#2055c8; color:white; margin:32px auto 18px auto; font-size:1.12em; border-radius:7px; padding:13px 25px; border:none; cursor:pointer; display:block;">
+  Go to Home Page
+</button>
+
+</body>
+</html>

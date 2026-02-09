@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hostel Complaint Portal - Registration</title>
+  <meta charset="utf-8">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0; padding: 0;
+    }
+    body {
+      min-height: 100vh;
+      background: url('registerimage.png') no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Segoe UI', 'Arial', sans-serif;
+      box-sizing: border-box;
+    }
+    .registration-card {
+      background: rgba(255,255,255,0.95);
+      max-width: 800px;
+      margin: 40px auto 0 auto;
+      padding: 28px 20px 32px 20px;
+      border-radius: 18px;
+      box-shadow: 0 4px 24px #3372d62b;
+      backdrop-filter: blur(8px);
+      border: 1.5px solid #e3ecfa;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .logo-box { text-align: center; width: 100%; }
+    .logo-box img { height: 80px; margin-bottom: 8px; }
+    .registration-card h2 { margin-top: 8px; color: #2267c9; text-align:center; }
+    .guidelines-box {
+      border-left: 5px solid #2267c9;
+      border-radius: 10px;
+      background: #f3f8ff;
+      padding:18px 14px 18px 18px;
+      margin-bottom: 22px;
+      box-shadow: 0 1px 7px #c1d6f7ad;
+      max-height: 240px;
+      overflow-y: auto;
+      font-size: 0.96rem;
+      width: 100%;
+    }
+    .guidelines-box ul {margin:0 0 0 20px; padding:0;}
+    .guidelines-box li {margin-bottom: 2.5px;}
+    .guidelines-box strong {font-size: 1.07rem; color: #2255a5;}
+    form { margin-top: 10px; width: 100%; }
+    .input-icon {
+      position: relative;
+      margin-bottom: 18px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .input-icon i {
+      position: absolute;
+      left: 11px; top: 13px;
+      font-size: 1rem; color: #2267c9a6; pointer-events: none;
+    }
+    input[type="text"], input[type="email"], input[type="password"], select {
+      width: 100%;
+      padding: 12px 14px 12px 36px;
+      border-radius: 6px;
+      border: 1.2px solid #b1c6dd;
+      outline: none; font-size: 1.02rem;
+      background: rgba(241,246,255,0.82);
+      box-shadow: 0 1.5px 8px #c5d7f91a;
+      transition: border 0.2s, box-shadow 0.25s;
+      position: relative;
+      margin-bottom: 0;
+      box-sizing: border-box;
+      display: block;
+    }
+    input:focus, select:focus {
+      border: 1.2px solid #478fee;
+      box-shadow: 0 2px 9px #aac8f9aa; background: #fff;
+    }
+    select[disabled] {
+      background:#e8ecf3 !important; color: #6786a3 !important;
+    }
+    button {
+      background: #2267c9; color: #fff; padding: 10px 27px; border: none;
+      border-radius: 6px; cursor: pointer; margin: 14px 0 0 0; font-weight: bold;
+      letter-spacing: 1px; font-size: 1.07rem; transition: background 0.25s, box-shadow 0.17s;
+      box-shadow: 0 1.5px 8px #a7c9f93e; width: 100%; display: flex;
+      align-items: center; justify-content: center; gap:10px;
+    }
+    button:hover { background: #00499c; }
+    @media (max-width: 600px) {
+      .registration-card {padding: 10px 2vw;}
+      .guidelines-box {max-height:140px;}
+    }
+    .role-note { font-size: 0.94em; color: #444caa; margin-top: 3px; margin-bottom: 6px; font-style: italic; text-align: right; }
+  </style>
+  <!-- FontAwesome CDN for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
+</head>
+<body>
+  <div class="registration-card">
+    <div class="logo-box">
+      <img src="logo.png" alt="Institution Logo">
+    </div>
+    <div class="guidelines-box">
+      <strong><u>Registration Guidelines – Please Read Carefully</u></strong><br>
+      To ensure fair, responsible, and efficient use of the NIT Goa Hostel Complaints Portal, all users must follow the guidelines below before registering:
+      <br><br>
+      <b>1. Eligibility for Registration</b><br>
+      This portal is strictly for NIT Goa students and authorized hostel administrators only.<br>
+      Registration is permitted ONLY using an official institutional email ending with: <code>@nitgoa.ac.in</code><br>
+      Registrations from personal emails (Gmail, Yahoo, Outlook, etc.) are not allowed and will be rejected automatically.
+      <br><br>
+      <b>2. Importance of Submitting Genuine Complaints</b><br>
+      This platform exists to address real issues affecting hostel residents, such as maintenance, hygiene, electrical faults, water issues, security concerns, or other facility-related problems.<br>
+      Do not file:
+      <ul>
+        <li>Fake complaints</li>
+        <li>Repeated/spam submissions</li>
+        <li>Complaints used as pranks</li>
+        <li>Misleading or exaggerated issues</li>
+      </ul>
+      Submitting false or frivolous complaints wastes administrative time and can delay help for students who genuinely need assistance.<br>
+      Misuse of this portal may lead to disciplinary action.
+      <br><br>
+      <b>3. Contacting Wardens</b><br>
+      Wardens must be contacted ONLY in cases of genuine emergencies, such as:
+      <ul>
+        <li>Medical emergencies</li>
+        <li>Security threats</li>
+        <li>Serious safety hazards</li>
+      </ul>
+      All non-emergency issues must be submitted through this portal, which is regularly monitored by hostel authorities.<br>
+      This ensures:
+      <ul>
+        <li>Proper tracking of issues</li>
+        <li>Fair and timely resolution</li>
+        <li>Accountability and transparency in hostel management</li>
+      </ul>
+      <br>
+      <b>4. Your Responsibility as a Registered User</b><br>
+      By registering, you agree to:
+      <ul>
+        <li>Provide accurate information</li>
+        <li>Submit only genuine complaints</li>
+        <li>Use your institutional email responsibly</li>
+        <li>Avoid misuse of this platform</li>
+        <li>Cooperate with hostel authorities for resolution</li>
+      </ul>
+
+    </div>
+    <h2>Portal Registration</h2>
+    <form id="userRegister" method="POST" action="/register" autocomplete="off">
+      <div class="input-icon">
+        <i class="fa-solid fa-user"></i>
+        <input type="text" name="name" placeholder="Full Name" required>
+      </div>
+      <div class="input-icon">
+        <i class="fa-solid fa-envelope"></i>
+        <input 
+          type="email" name="email" id="email" placeholder="Institutional Email" required
+          pattern="^[0-9]{2}[A-Za-z]{3}[0-9]{4}@nitgoa\.ac\.in$|^[^\s@]+@nitgoa\.ac\.in$"
+          title="Institutional Email (Students: 2 digits+3 branch letters+4 digits@nitgoa.ac.in, e.g., 24EEE1046@nitgoa.ac.in. Admins: any other @nitgoa.ac.in email)">
+      </div>
+      <div class="input-icon">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" name="password" placeholder="Password" required>
+      </div>
+      <div class="input-icon">
+        <i class="fa-solid fa-users-gear"></i>
+        <select name="role" id="role" required readonly>
+          <option value="">Select Role</option>
+          <option value="student">Student</option>
+          <option value="admin">Admin</option>
+        </select>
+      </div>
+      <div class="role-note" id="role-note"></div>
+      <button type="submit">
+        <i class="fa-solid fa-arrow-right-to-bracket"></i> Register
+      </button>
+    </form>
+  </div>
+  <script>
+    const studentPattern = /^[0-9]{2}[a-zA-Z]{3}[0-9]{4}@nitgoa\.ac\.in$/i;
+    const emailBox = document.getElementById('email');
+    const roleSelect = document.getElementById('role');
+    const roleNote = document.getElementById('role-note');
+    emailBox.addEventListener('input', function() {
+      const emailVal = this.value.trim();
+      if(studentPattern.test(emailVal)) {
+        roleSelect.value = "student";
+        roleSelect.disabled = true;
+        roleNote.textContent = 'Detected as Student (Format: 2 digits + 3 branch letters + 4 digits @nitgoa.ac.in, e.g., 24EEE1046@nitgoa.ac.in)';
+      } else if(emailVal.match(/^[^\s@]+@nitgoa\.ac\.in$/i)) {
+        roleSelect.value = "admin";
+        roleSelect.disabled = true;
+        roleNote.textContent = 'Detected as Admin (all other @nitgoa.ac.in emails)';
+      } else {
+        roleSelect.value = "";
+        roleSelect.disabled = true;
+        roleNote.textContent = "Enter a valid NIT Goa institutional email (@nitgoa.ac.in) to determine role automatically.";
+      }
+    });
+    document.getElementById('userRegister').addEventListener('submit', function(e) {
+      roleSelect.disabled = false;
+    });
+  </script>
+</body>
+</html>

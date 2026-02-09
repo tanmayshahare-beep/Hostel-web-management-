@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Email OTP Verification</title>
+  <style>
+    body {
+      background: url('registerimage.png') no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Segoe UI', 'Arial', sans-serif;
+      margin: 0; padding: 0;
+    }
+    .otp-card {
+      max-width: 370px; margin: 70px auto;
+      background: rgba(255,255,255,0.94);
+      border-radius: 16px; box-shadow: 0 2px 14px #2267c963;
+      padding: 34px; text-align: center;
+      border: 1px solid #e3ecfa;
+    }
+    h2 { color: #2267c9; margin-top: 8px; margin-bottom: 18px; }
+    p { color: #2257a9; font-size: 1.05em; margin-bottom: 24px; }
+    form { margin-top: 18px; margin-bottom: 14px; }
+    input[type="text"] {
+      width: 84%; padding: 14px 16px; border-radius: 6px;
+      border: 1.2px solid #aac5dd; font-size: 1.12rem;
+      background: #eef4ff; margin-bottom: 18px;
+      text-align: center; letter-spacing: 0.16em;
+    }
+    button {
+      background: #2267c9; color: #fff; border: none;
+      border-radius: 6px; padding: 10px 20px;
+      font-weight: bold; font-size: 1.09rem;
+      transition: background 0.2s; box-shadow: 0 1px 7px #aac8f98c;
+      cursor: pointer; width: 92%; margin: 0 auto;
+    }
+    button:hover { background: #0054ad; }
+    @media (max-width: 600px) { .otp-card {padding: 11px 2vw;} }
+  </style>
+</head>
+<body>
+  <div class="otp-card">
+    <h2>Email Verification</h2>
+    <p>
+      An OTP has been sent to your email.<br>
+      Please enter it below to complete registration.
+    </p>
+    <form method="POST" action="/verify-otp" autocomplete="off">
+      <input type="text" name="entered_otp" placeholder="Enter OTP" required maxlength="6">
+      <button type="submit">Verify OTP</button>
+    </form>
+  </div>
+</body>
+</html>

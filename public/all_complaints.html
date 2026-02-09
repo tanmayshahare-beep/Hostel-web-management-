@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>All Hostel Complaints</title>
+  <style>
+    body { background: #f9fcff; font-family: 'Segoe UI', Arial, sans-serif; margin:0; padding:0;}
+    .container {
+  max-width: 880px;
+  margin: 40px auto 0 auto;
+  background: #fff;
+  border-radius: 17px;
+  padding: 32px 28px 38px 28px;
+  box-shadow: 0 8px 38px #2055c81d, 0 0 0 2.5px #dde5fa77 inset;
+  border: 2px solid #dbe8f8;
+}
+h2 {
+  color: #2167d9;
+  text-align:center;
+  margin-bottom: 18px;
+  letter-spacing:0.8px;
+  font-size: 1.36em;
+}
+.filters-row {
+  margin-bottom:26px; 
+  display:flex;
+  gap:24px; 
+  align-items:center; 
+  flex-wrap:wrap;
+  justify-content: center;
+}
+.filters-row label {
+  font-weight: bold;
+  color: #1653b2;
+  margin-right:7px;
+  font-size:1em;
+}
+.filters-row select {
+  padding:6px 15px;
+  font-size:1em;
+  border-radius:7px;
+  border: 1.3px solid #c1d9f8;
+  background: #f9faff;
+  min-width:120px;
+}
+#notice-update-section {
+  background: #f7fbee;
+  border: 2.4px solid #aedbae;
+  border-radius: 17px;
+  box-shadow: 0 3.5px 22px #bdebd875, 0 0 0 2px #cfebc255 inset;
+  margin: 40px 0 50px 0;
+  padding: 30px 32px 30px 32px;
+  max-width: 800px;
+  min-width: 310px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+}
+#notice-update-section h3 {
+  color: #319625;
+  font-size: 1.18em;
+  margin-bottom:14px;
+}
+#noticeForm textarea {
+  width:96%; min-height:48px;
+  border-radius: 7px;
+  border:1.4px solid #a3cfa0;
+  font-size:1.04em; 
+  padding: 8px 13px;
+  margin-bottom: 13px;
+  box-shadow:0 2.5px 12px #c2f2c21e;
+  background: #fbfff5;
+}
+#noticeForm button {
+  background: #27a73b;
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 8px 24px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top:6px;
+  font-size:1.08em;
+  transition: background 0.16s;
+}
+#noticeForm button:hover { background: #15741f;}
+#updateMsg { font-weight: 500; color: #348437; margin-top: 7px; }
+#currentNotice {
+  color: #3d6c20;
+  font-size:1.07em;
+  margin-top: 4px;
+}
+#noticeTime {
+  color: #71a032;
+  font-size:0.98em;
+}
+.nav-btn {
+  background: #2055c8 !important; width: 80%; margin: 30px auto 0 auto; display:block; color: white;
+  border-radius:10px; font-weight:600; font-size:1.09em; padding: 15px 0; border:none;
+  box-shadow: 0 2px 12px #4d7dcb34;
+}
+table { border-collapse: collapse; width: 100%; margin-top: 16px; }
+th, td { padding: 12px 7px; text-align: left; border-bottom: 1px solid #f0f3fa;}
+th { color: #194674; background: #f7fbff; }
+tr:nth-child(even) { background: #f4f9fc; }
+tr:hover { background: #e9f1ff; }
+.upvote-btn {
+  background: #2c8cfe;
+  border: none;
+  color: #fff;
+  padding: 7px 17px;
+  border-radius: 7px;
+  font-weight:600;
+  font-size:1em;
+  cursor: pointer;
+  box-shadow: 0 1px 7px #2c97e516;
+  transition: background 0.16s;
+}
+.upvote-btn[disabled] {
+  background: #bbd1ea;
+  cursor: default;
+  color: #487192;
+}
+@media (max-width: 850px) {.container, #notice-update-section {padding: 10px 2vw;}}
+
+    
+    h2 { color: #2167d9; text-align:center; margin-bottom:30px;}
+    table { border-collapse: collapse; width: 100%; }
+    th, td { padding: 10px 7px; text-align: left; border-bottom: 1px solid #f0f3fa;}
+    th { color: #194674; background: #f7fbff; }
+    tr:nth-child(even) { background: #f4f9fc; }
+    tr:hover { background: #e9f1ff; }
+    .nav-btn { background: #2055c8 !important; width: 80%; margin: 24px auto 0 auto; display:block; color: white;}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>All Lodged Complaints</h2>
+    <!-- Filters Row (place above your table but inside the main container) -->
+<div style="margin-bottom:20px;display:flex;gap:20px;align-items:center;">
+  <label for="hostel-filter"><b>Hostel:</b></label>
+  <select id="hostel-filter" style="padding:5px 10px;">
+    <option value="">All Hostels</option>
+    <option value="Boys hostel">Boys Hostel</option>
+    <option value="Girls hostel">Girls Hostel</option>
+  </select>
+
+  <label for="facility-filter"><b>Facility:</b></label>
+  <select id="facility-filter" style="padding:5px 10px;">
+    <option value="">All Facilities</option>
+    <option value="Laundry">Laundry</option>
+    <option value="Mess">Mess</option>
+    <option value="Electricity">Electricity</option>
+    <option value="WiFi">WiFi</option>
+    <option value="Water">Water</option>
+    <!-- Add more as needed -->
+  </select>
+
+  <label for="status-filter"><b>Status:</b></label>
+  <select id="status-filter" style="padding:5px 10px;">
+    <option value="">All Statuses</option>
+    <option value="pending">Pending</option>
+    <option value="in progress">In Progress</option>
+    <option value="resolved">Resolved</option>
+  </select>
+</div>
+
+    <table id="complaints-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Name</th>
+          <th>Hostel</th>
+          <th>Room</th>
+          <th>Facility</th>
+          <th>Status</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+      <tbody id="body"></tbody>
+    </table>
+    <button onclick="window.location.href='home.html'" class="nav-btn">Go to Home Page</button>
+  </div>
+<script>
+
+
+let allComplaints = [];
+
+// Rendering function
+function renderComplaints(data) {
+  const body = document.getElementById('body');
+  body.innerHTML = '';
+  if (!data.length) {
+    body.innerHTML = '<tr><td colspan="8" style="color:#e04c45;">No complaints found.</td></tr>';
+    return;
+  }
+  data.forEach(c => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${new Date(c.createdAt).toLocaleString()}</td>
+      <td>${c.userName || ''}</td>
+      <td>${c.hostel || ''}</td>
+      <td>${c.room || ''}</td>
+      <td>${c.type || ''}</td>
+      <td>${c.status || ''}</td>
+      <td>${c.details || ''}</td>
+      <td>
+        <button class="upvote-btn" data-id="${c._id}" ${c.userUpvoted ? "disabled" : ""}>👍 Upvote (${c.upvoteCount})</button>
+      </td>
+    `;
+    body.appendChild(tr);
+  });
+  document.querySelectorAll('.upvote-btn').forEach(btn => {
+    btn.onclick = function() {
+      const id = btn.dataset.id;
+      if (!id) return alert("Complaint ID not found!");
+      fetch(`/complaints/${id}/upvote`, { method: "POST" })
+        .then(r => r.json()).then(data => {
+          btn.textContent = `👍 Upvote (${data.upvotes})`;
+          btn.disabled = true;
+        });
+    };
+  });
+}
+
+fetch('/all_complaints').then(res => res.json()).then(data => {
+  allComplaints = data;
+  renderComplaints(allComplaints);
+});
+
+function applyFilters() {
+  const hostel = document.getElementById('hostel-filter').value;
+  const facility = document.getElementById('facility-filter').value;
+  const status = document.getElementById('status-filter').value;
+  let filtered = allComplaints;
+  if (hostel) filtered = filtered.filter(c => c.hostel === hostel);
+  if (facility) filtered = filtered.filter(c => c.type === facility);
+  if (status) filtered = filtered.filter(c => c.status === status);
+  renderComplaints(filtered);
+}
+
+document.getElementById('hostel-filter').addEventListener('change', applyFilters);
+document.getElementById('facility-filter').addEventListener('change', applyFilters);
+document.getElementById('status-filter').addEventListener('change', applyFilters);
+</script>
+
+
+</script>
+</body>
+</html>

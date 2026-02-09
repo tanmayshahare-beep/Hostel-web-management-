@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>NIT Goa Hostel Complaints Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body{
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f7fafd;
+      margin: 0;
+      color: #222;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(100deg, #2267c9 65%, #f8f9fa 100%);
+      color: #fff;
+      padding: 38px 10px 24px 10px;
+      flex-direction: column;
+      border-radius: 0 0 32px 32px;
+      box-shadow: 0 8px 32px #3485e214;
+      min-height: 178px;
+      position: relative;
+    }
+    header img {
+      max-height: 88px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.09);
+      background: #fff;
+      padding: 4px;
+    }
+    h1 {
+      font-size: 2.5em;
+      letter-spacing: 1px;
+      margin: 0 0 8px 0;
+      text-align: center;
+      font-weight: 700;
+      text-shadow:0 2px 18px #00000019;
+    }
+    header > div {
+      font-size:1.04em;
+      opacity:0.91;
+      text-shadow:0 1px 10px #144e8baa;
+    }
+    .campus-photo-section {
+      max-width: 860px;
+      margin: 0 auto 32px auto;
+      text-align: center;
+      border-radius: 23px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 8px 32px #2167c933, 0 1.5px 8px #34527312;
+    }
+    .campus-photo-section img {
+      width: 100%;
+      max-width: 990px;
+      filter: brightness(0.99) blur(1px) saturate(1.1);
+      vertical-align: middle;
+    }
+    .campus-photo-section .caption {
+      position: absolute;
+      left:0; right:0;
+      bottom: 10px;
+      color: #fff;
+      background: rgba(28,52,112,0.41);
+      font-size:1.03em;
+      padding: 7px 0;
+      text-shadow:0 2px 14px #00000069;
+      border-radius: 0 0 22px 22px;
+      width: 100%;
+      letter-spacing:0.5px;
+    }
+    .section {
+      background: rgba(255,255,255,0.97);
+      border-radius: 17px;
+      box-shadow: 0 4px 22px #3372d61f, 0 1.5px 8px #aac7fa10;
+      max-width: 800px;
+      margin: 34px auto 0 auto;
+      padding: 36px 32px 34px 32px;
+    }
+    .section h2 {
+      margin-top: 0;
+      color: #1d4f93;
+      font-size: 1.27em;
+      border-bottom: 2px solid #2277de;
+      display: inline-block;
+      font-weight: 700;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg,#f7e12a23,#1e72d03a);
+      padding: 0 12px 2px 0;
+      border-radius: 6px;
+    }
+    a.action-btn {
+      background: linear-gradient(91deg, #2167c9 70%, #4ea7e7 100%);
+      color: #fff;
+      padding: 15px 46px;
+      border-radius: 12px;
+      font-size: 1.13em;
+      font-weight: bold;
+      box-shadow: 0 4px 20px rgba(68,124,217,0.13);
+      margin: 0 0 16px 0;
+      display: inline-block;
+      border: none;
+      transition: background 0.18s, box-shadow 0.19s, transform 0.13s;
+      text-decoration: none;
+      letter-spacing:0.6px;
+    }
+    a.action-btn:hover {
+      background: linear-gradient(104deg, #1655a9 65%, #329ed1 100%);
+      transform: translateY(-2.5px) scale(1.03);
+      box-shadow: 0 10px 32px #3a7bdd31;
+    }
+    .app-links {
+      display: flex;
+      gap: 24px;
+      margin-top: 14px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .app-links img {
+      height:40px;
+      vertical-align:middle;
+      filter: drop-shadow(0 2px 6px #114a9a14);
+      border-radius:6px;
+    }
+    .contact-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+    .contact-table th, .contact-table td {
+      border: 1px solid #dde7f2;
+      padding: 8px 10px;
+      text-align: left;
+      font-size: 0.97em;
+    }
+    .contact-table th {
+      background: #e9f3ff;
+      color: #186cc9;
+      font-weight: bold;
+      border-radius: 4px 4px 0 0;
+      letter-spacing:0.7px;
+    }
+    .contact-table tr:last-child td { border-bottom: 0; }
+    @media (max-width: 870px) { .campus-photo-section {max-width:98vw;} .section {padding: 10px 2vw;} }
+    @media (max-width: 700px) { .section, .campus-photo-section {padding: 5px;} .contact-table th, .contact-table td {font-size: 0.91em;padding: 7px 3px;} }
+    /* Notice board styles - EDITED */
+    .notice-board {
+  background: linear-gradient(110deg, #24272c 80%, #444b4b 100%);
+  border: 3.5px solid #f5e282;
+  border-radius: 18px;
+  padding: 46px 54px 36px 54px;
+  box-shadow: 0 6px 42px #24272c66, 0 2px 16px #2828200c;
+  margin-top: 60px;
+  margin-bottom: 56px;
+  max-width: 800px;
+  min-width: 310px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+  display: block;
+  position: relative;
+  outline: 4px solid #0c0c0c;
+  outline-offset: -2px;
+}
+.notice-board:after {
+  /* A white 'chalk' scribble bar at bottom */
+  content: "";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 22px;
+  height: 4.5px;
+  background: repeating-linear-gradient(90deg, #fff 0 8px,#fff8e1 8px 16px);
+  border-radius: 3px;
+  opacity: 0.38;
+  pointer-events: none;
+}
+.notice-board h2 {
+  font-size: 1.32em;
+  color: #ffe68e;
+  letter-spacing: 0.05em;
+  font-weight: 800;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  filter: drop-shadow(0 2px 5px #382e08);
+  margin-bottom: 22px;
+  text-shadow: 1px 1px 0 #000, 2px 2px 7px #ad950f48;
+}
+#notice-content {
+  color: #fffef6;
+  font-size: 1.15em;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-weight: 600;
+  margin-bottom: 14px;
+  padding-right: 10px;
+  text-shadow: 0.5px 0.5px 8px #222, 0 2px 15px #000a;
+}
+#notice-time {
+  color: #e9dc96;
+  font-size: 1em;
+  margin-top: 6px;
+  margin-bottom: 0;
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: 500;
+}
+
+    .footer-strip {
+      width:100%;height:48px;background:#154378;position:relative;bottom:-1px;left:0;z-index:1;
+      box-shadow:0 -2px 44px #21519a33;
+      border-radius: 0 0 23px 23px;
+    }
+    .button-row {
+      text-align:center;
+      margin:46px 0 28px 0;
+      gap:30px;
+      display:flex;
+      justify-content:center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="NIT Goa Logo">
+    <h1>National Institute of Technology Goa</h1>
+    <div>Hostel Complaints Portal</div>
+  </header>
+
+  <div class="campus-photo-section">
+    <img src="campus.jpg" alt="NIT Goa Campus">
+    <div class="caption">NIT Goa Campus</div>
+  </div>
+
+  <div class="section">
+    <h2>Hostel Facilities</h2>
+    <p>
+      NIT Goa hostels provide accommodation for undergraduate (UG) and postgraduate (PG) students, catering to both girls and boys. We offer two separate hostels supervised by dedicated hostel caretakers and administered by experienced hostel wardens. For the safety and security of our residents, NIT Goa hostels are equipped with CCTV cameras and manned by security personnel round the clock. Internet facilities are provided through WiFi, ensuring seamless connectivity for academic and personal needs. Throughout the year, NIT Goa hostels host a variety of activities such as hostel day celebrations, welcome parties, and festive events, fostering a vibrant community spirit. As part of our infrastructure, we offer single room accommodations, spacious playgrounds, indoor game facilities, basketball and volleyball courts, and an official laundromat supporting student convenience. Residents enjoy nourishing food in the hostel mess and benefit from an environment designed to support both academic excellence and personal growth. We believe that hostel life at NIT Goa provides a supportive atmosphere—a true home away from home.
+    </p>
+  </div>
+
+  <div class="section">
+    <h2>Official Laundromat App</h2>
+    <p>Our hostel provides an official laundromat application.</p>
+    <div class="app-links">
+      <a href="https://play.google.com/store/apps/details?id=com.lge.laundrymanager&hl=en_IN" target="_blank">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play">
+      </a>
+      <a href="https://apps.apple.com/in/app/laundry-crew/id1529539729" target="_blank">
+        <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
+      </a>
+    </div>
+    <div style="font-size:0.92em;color:#777;">* Best experienced on mobile devices</div>
+  </div>
+
+  <div class="section">
+    <h2>Wardens' Contact Details</h2>
+    <table class="contact-table">
+      <tr><th>Name</th><th>Position</th><th>Email</th></tr>
+      <tr>
+        <td>Dr. Mallikarjun Erramshetty</td>
+        <td>Chief Warden / II Year B.Tech Warden - Boys Hostel</td>
+        <td><a href="mailto:emallikarjuna@nitgoa.ac.in">emallikarjuna@nitgoa.ac.in</a></td>
+      </tr>
+      <tr>
+        <td>Dr. Venkatanareshbabu K</td>
+        <td>III Year B.Tech Warden - Boys Hostel</td>
+        <td><a href="mailto:venkatanareshbabu@nitgoa.ac.in">venkatanareshbabu@nitgoa.ac.in</a></td>
+      </tr>
+      <tr>
+        <td>Dr. Lokesh Kumar Bramhane</td>
+        <td>IV Year B.Tech Warden - Boys Hostel</td>
+        <td><a href="mailto:lokesh.bramhane@nitgoa.ac.in">lokesh.bramhane@nitgoa.ac.in</a></td>
+      </tr>
+      <tr>
+        <td>Dr. Sunil Kumar A.</td>
+        <td>I Year B.Tech, M.Tech., Ph.D. Warden & Guests Warden- Boys Hostel</td>
+        <td><a href="mailto:sunilkumar@nitgoa.ac.in">sunilkumar@nitgoa.ac.in</a></td>
+      </tr>
+      <tr>
+        <td>Dr. Pravati Swain</td>
+        <td>III & IV Year B.Tech, II year M.Tech., Ph.D & Guests Warden - Girls Hostel</td>
+        <td><a href="mailto:pravati@nitgoa.ac.in">pravati@nitgoa.ac.in</a></td>
+      </tr>
+      <tr>
+        <td>Dr. B.Santhi</td>
+        <td>I & II Year B.Tech, I M.Tech Warden - Girls Hostel</td>
+        <td><a href="mailto:santhi@nitgoa.ac.in">santhi@nitgoa.ac.in</a></td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- NOTICE BOARD -->
+  <div class="notice-board" id="notice-board">
+    <h2>📢 Notice Board</h2>
+    <div id="notice-content">Loading notice...</div>
+    <div id="notice-time"></div>
+  </div>
+  <script>
+    fetch('/notice')
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('notice-content').textContent = data.message || "No notices yet.";
+        document.getElementById('notice-time').textContent = (
+          data.updatedAt
+            ? "Last updated: " + new Date(data.updatedAt).toLocaleString()
+            : ""
+        );
+      });
+  </script>
+
+  <!-- BUTTONS -->
+  <div class="button-row">
+    <a href="register.html" class="action-btn">Register</a>
+    <a href="login.html" class="action-btn">Login</a>
+  </div>
+  <div class="footer-strip"></div>
+</body>
+</html>

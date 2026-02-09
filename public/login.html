@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hostel Complaint Portal - Login</title>
+  <meta charset="utf-8">
+  <style>
+    html, body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      min-height: 100vh;
+      background: url('registerimage.png') no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Segoe UI', 'Arial', sans-serif;
+      box-sizing: border-box;
+    }
+    .login-card {
+      background: rgba(255,255,255,0.97);
+      max-width: 420px;
+      margin: 60px auto 0 auto;
+      padding: 38px 28px 38px 28px;
+      border-radius: 19px;
+      box-shadow: 0 10px 44px #3372d63a, 0 0 0 5px #3d8dd544 inset;
+      border: 2.7px solid #bddffd;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: hidden;
+      z-index: 2;
+    }
+    .logo-box { text-align: center; width: 100%; }
+    .logo-box img { height: 78px; margin-bottom: 13px; }
+    .login-card h2 { margin: 16px 0 32px 0; color: #2267c9; text-align:center; font-size: 1.37em; letter-spacing: 0.8px;}
+    form { width: 100%; }
+    .input-icon {
+      position: relative;
+      margin-bottom: 22px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .input-icon i {
+      position: absolute;
+      left: 13px; top: 15px;
+      font-size: 1.04rem; color: #2267c9a6; pointer-events: none;
+    }
+    input[type="email"], input[type="password"] {
+      width: 100%;
+      background: rgba(241,246,255,0.86);
+      border-radius: 7px;
+      box-shadow: 0 2px 12px #c2e4fd2b;
+      border: 1.5px solid #bfd4ef;
+      outline: none;
+      font-size: 1.11rem;
+      padding: 13px 13px 13px 40px;
+      transition: border 0.19s, box-shadow 0.22s;
+      margin-bottom: 0;
+      box-sizing: border-box;
+      display: block;
+    }
+    input:focus { border: 1.5px solid #478fee; box-shadow: 0 2px 9px #aac8f9bc; background: #fff;}
+    .role-row {
+      display: flex; justify-content: center; gap: 32px; margin-bottom: 19px; margin-top:4px;
+    }
+    .role-row label {
+      display: flex; align-items: center; cursor: pointer; font-weight: 500; color: #2267c9;
+      font-size: 1.09rem;
+    }
+    .role-row input[type="radio"] {
+      margin-right: 8px;
+      accent-color: #2167c9;
+      width: 1.16em; height: 1.16em;
+    }
+    button {
+      background: linear-gradient(92deg,#2267c9 80%, #42a4fd 120%);
+      color: #fff;
+      padding: 12px 0;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      letter-spacing: 1px;
+      font-size: 1.13em;
+      width: 100%;
+      margin: 22px 0 0 0;
+      box-shadow: 0 4.5px 18px #b0d4fa50, 0 2.5px 6.5px #78a8e34b;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      transition: background 0.19s, box-shadow 0.15s;
+    }
+    button:hover { background: #1563a0; }
+    @media (max-width: 600px) {
+      .login-card { padding: 12px 2vw 22px 2vw; }
+      .logo-box img { height: 63px;}
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
+</head>
+<body>
+  <div class="login-card">
+    <div class="logo-box"><img src="logo.png" alt="Institution Logo"></div>
+    <h2>Portal Login</h2>
+    <form method="POST" action="/login" autocomplete="off">
+      <div class="input-icon">
+        <i class="fa-solid fa-envelope"></i>
+        <input type="email" name="email" placeholder="Institutional Email" required>
+      </div>
+      <div class="input-icon">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" name="password" placeholder="Password" required>
+      </div>
+      <div class="role-row">
+        <label>
+          <input type="radio" name="role" value="student" checked>
+          Student
+        </label>
+        <label>
+          <input type="radio" name="role" value="admin">
+          Admin
+        </label>
+      </div>
+      <button type="submit">
+        <i class="fa-solid fa-arrow-right-to-bracket"></i> Log In
+      </button>
+    </form>
+  </div>
+</body>
+</html>

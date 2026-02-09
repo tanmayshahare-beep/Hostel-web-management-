@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Lodge Complaint</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif; background: #f6f8fd;
+      min-height: 100vh; margin: 0; padding: 0;
+      display: flex; align-items: center; justify-content: center;
+      background-image: radial-gradient(ellipse at top left, #dde6fa 50%, transparent 70%), radial-gradient(ellipse at bottom right, #e8f8ef 60%, transparent 80%);
+    }
+    .complaint {
+      background: #fff;
+      padding: 34px 40px 32px 40px;
+      border-radius: 16px;
+      box-shadow: 0 4px 32px #97b6f322;
+      min-width: 370px; max-width: 445px; width: 98vw;
+      text-align: left;
+      border: 1.5px solid #eee;
+      opacity: 0.96;
+    }
+    .complaint h2 { margin-top: 0; color: #2167d9; text-align: center; letter-spacing: 0.5px; margin-bottom: 22px; }
+    label { font-weight: 600; color: #2351a2; margin-bottom: 4px; display: inline-block; }
+    select, textarea, input[type="text"] {
+      width: 100%; margin-bottom: 17px; padding: 12px 13px; border-radius: 7px; border: 1.2px solid #bdd4f3;
+      font-size: 1.05rem; background: #f3f8ff; transition: border 0.2s; box-shadow: 0 2px 10px #c3d3fd10;
+    }
+    select:focus, textarea:focus, input:focus { border: 1.3px solid #467ce6; background: #fff; }
+    textarea { min-height: 80px; max-height: 250px; resize: vertical; }
+    button {
+      background: linear-gradient(90deg, #256fd6 55%, #399de5 100%);
+      color: white; border: none; border-radius: 7px; padding: 13px 22px;
+      font-size: 1.08rem; font-weight: 600; cursor: pointer; width: 100%;
+      margin: 8px 0 0 0; letter-spacing: 0.01em;
+      box-shadow: 0 2px 8px #62a0e370; transition: background 0.18s;
+    }
+    button:hover { background: linear-gradient(90deg,#194ba5 60%,#47daf5 100%);}
+    .nav-btn { background: #2055c8 !important; width: 80%; margin: 28px auto 0 auto; display:block; }
+    .complaint ul { margin: 10px 0 0 6px; padding: 0; }
+    .complaint li {
+      margin-bottom: 10px;
+      font-size: 1.04em;
+      color: #374c7b;
+      padding: 4px 7px 8px 7px;
+      border-radius: 5px;
+      border-left: 4px solid #256fd669;
+      background: #f7faff;
+      box-shadow: 0 0.5px 2px #bfd9f11c;
+      line-height: 1.5;
+    }
+    .status-badge {
+      font-size:0.97em; font-weight:bold; padding:2px 14px; border-radius:5px; margin-left:7px;
+      background: #eaf6fc; color: #2557b5; letter-spacing:0.02em;
+      border: 1.2px solid #c2d7f0;
+      display:inline-block;
+    }
+    .complaint hr { margin: 24px -40px 18px -40px; border-color: #dde5fa }
+    .desc-label {font-size: 0.97em; color: #477fa6; margin-bottom: 7px;}
+    .success-msg { color: #249d49; font-weight: bold; margin-top:6px; }
+    .error-msg { color: #e92e34; font-weight: bold; margin-top:6px; }
+    @media (max-width: 600px){ .complaint { padding: 9px 4vw; min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="complaint">
+    <h2>Lodge Complaint</h2>
+    <form id="complaintForm" method="POST" action="/complain" autocomplete="off">
+      <label for="hostel">Hostel:</label>
+      <select name="hostel" id="hostel" required>
+        <option value="">--Select Hostel--</option>
+        <option>Girls hostel</option>
+        <option>Boys hostel</option>
+      </select>
+      <label for="type">Complaint Facility:</label>
+      <select name="type" id="type" required>
+        <option value="">--Select Facility--</option>
+        <option>Laundry facility</option>
+        <option>Water facility</option>
+        <option>Food facility</option>
+        <option>Electricity facility</option>
+        <option>Electrical appliance malfunction</option>
+        <option>Bathroom malfunction</option>
+        <option>Sports equipment issues</option>
+        <option>Indoor games issues</option>
+        <option>Hot water issue</option>
+        <option>Cleanliness</option>
+        <option>Wifi issues</option>
+        <option>Noise/disturbance issues</option>
+        <option>Administrative complains</option>
+        <option>Health and safety issues</option>
+        <option>Water cooler issues</option>
+      </select>
+      <label for="room">Room number:</label>
+      <input type="text" name="room" id="room" required placeholder="Enter room number">
+      <label for="details" class="desc-label">Describe your issue in detail:</label>
+      <textarea name="details" id="details" required placeholder="Describe the problem here..."></textarea>
+      <button type="submit">Submit Complaint</button>
+      <div class="success-msg" id="success-msg"></div>
+      <div class="error-msg" id="error-msg"></div>
+    </form>
+    <hr>
+    <button onclick="window.location.href='all_complaints.html'" style="background: #2455a8; margin-top:18px;font-size:1.05em;">View All Complaints</button>
+    <ul id="complaint-list"></ul>
+    <hr>
+    <button onclick="window.location.href='home.html'" class="nav-btn">Go to Home Page</button>
+  </div>
+  <script>
+    const form = document.getElementById('complaintForm');
+    const successMsg = document.getElementById('success-msg');
+    const errorMsg = document.getElementById('error-msg');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      successMsg.textContent = '';
+      errorMsg.textContent = '';
+      const formData = new FormData(form);
+      fetch('/complain', { method: 'POST', body: formData })
+        .then(res => {
+          if (res.ok) return res.text(); else return res.text().then(txt => Promise.reject(txt));
+        })
+        .then(msg => {
+          successMsg.textContent = "Complaint submitted successfully!";
+          form.reset();
+          loadComplaints();
+        })
+        .catch(err => { errorMsg.textContent = err; });
+    });
+
+    function loadComplaints() {
+      fetch('/my_complaints').then(r => r.json()).then(data => {
+        const clist = document.getElementById('complaint-list');
+        clist.innerHTML = '';
+        if (!data.length) clist.innerHTML = "<li>No complaints lodged yet.</li>";
+        data.forEach(c => {
+          const li = document.createElement('li');
+          li.innerHTML = `<b>${c.hostel || ""} ${c.type || ""}, Room ${c.room || ""}</b>
+            &mdash; <em>${new Date(c.createdAt).toLocaleString()}</em>
+            <br>${c.details}
+            <br><span class="status-badge">Status: ${c.status || "pending"}</span>`;
+          clist.appendChild(li);
+        });
+      });
+    }
+    loadComplaints();
+  </script>
+</body>
+</html>
