@@ -65,9 +65,10 @@ node app.js
 
 Before running the application, you need to configure:
 
-1. **Database Connection**: Update the MongoDB connection string in `app.js`
-2. **Email Credentials**: Replace the Gmail username and app password in `app.js`
-3. **Session Secret**: Change the session secret from the default value
+1. **Environment Variables**: Create a `.env` file based on `.env.example` with your configurations
+2. **Database Connection**: Update the MongoDB URI in your `.env` file
+3. **Email Credentials**: Add your Gmail credentials to the `.env` file (use app password, not regular password)
+4. **Session Secret**: Set a strong session secret in your `.env` file
 
 ## Folder Structure
 

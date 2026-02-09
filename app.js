@@ -6,19 +6,20 @@ const nodemailer = require('nodemailer');
 const session = require('express-session');
 const multer = require('multer');
 const upload = multer();
+require('dotenv').config(); // Load environment variables from .env file
 
 const app = express();
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(session({
-  secret: 'yourRandomSecret',
+  secret: process.env.SESSION_SECRET || 'fallbackSecretForDevelopment',
   resave: false,
   saveUninitialized: true,
   cookie: { secure: false }
 }));
 
-mongoose.connect('mongodb://localhost:27017/hostelportal', {});
+mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/hostelportal', {});
 
 // --- Models ---
 const User = require('./models/User');
@@ -31,16 +32,16 @@ app.post('/register', async (req, res) => {
     const otp = Math.floor(100000 + Math.random() * 900000);
     req.session.pendingUser = { name, email, password, role, otp };
 
-    let transporter = nodemailer.createTransport({
+    let transporter = nodemailer.createTransporter({
       service: 'gmail',
       auth: {
-        user: 'tamarvel647@gmail.com',      // CHANGE to your gmail
-        pass: 'jlgfamltxxaodpoy'    // CHANGE to your app password
+        user: process.env.GMAIL_USER,
+        pass: process.env.GMAIL_PASS
       }
     });
 
     await transporter.sendMail({
-      from: 'NIT Goa Hostel Portal <your_gmail@gmail.com>',
+      from: process.env.FROM_EMAIL || 'Hostel Portal <noreply@example.com>',
       to: email,
       subject: 'OTP for Email Verification',
       text: `Your OTP is: ${otp}`
@@ -185,28 +186,28 @@ app.post('/notice', async (req, res) => {
   try {
     const students = await User.find({ role: "student" }, "email name");
     if (students.length > 0) {
-      let transporter = nodemailer.createTransport({
+      let transporter = nodemailer.createTransporter({
         service: 'gmail',
         auth: {
-          user: 'tamarvel647@gmail.com', // your gmail
-          pass: 'jlgfamltxxaodpoy' // your app password
+          user: process.env.GMAIL_USER,
+          pass: process.env.GMAIL_PASS
         }
       });
       // Batch all recipients in BCC
       const emails = students.map(s => s.email).filter(e => !!e);
       await transporter.sendMail({
-        from: 'NIT Goa Hostel Portal <tamarvel647@gmail.com>',
+        from: process.env.FROM_EMAIL || 'Hostel Portal <noreply@example.com>',
         to: 'undisclosed-recipients:;',
         bcc: emails,
         subject: "New Hostel Notice Posted",
         text:
           `Dear Student,\n\n` +
-          `A new notice has been posted on the NIT Goa Hostel Portal:\n\n` +
+          `A new notice has been posted on the Hostel Portal:\n\n` +
           `------------------------------------\n` +
           `${message}\n` +
           `------------------------------------\n\n` +
           `You can also view this notice anytime via the Hostel Portal homepage.\n\n` +
-          `- NIT Goa Hostel Portal`
+          `- Hostel Portal`
       });
     }
   } catch (e) {
@@ -255,16 +256,16 @@ app.post('/admin/update_status', async (req, res) => {
 
   // EMAIL NOTIFICATION TO USER
   try {
-    let transporter = nodemailer.createTransport({
+    let transporter = nodemailer.createTransporter({
       service: 'gmail',
       auth: {
-        user: 'tamarvel647@gmail.com',      // your email
-        pass: 'jlgfamltxxaodpoy'           // your app password
+        user: process.env.GMAIL_USER,
+        pass: process.env.GMAIL_PASS
       }
     });
 
     await transporter.sendMail({
-      from: 'NIT Goa Hostel Portal <tamarvel647@gmail.com>',
+      from: process.env.FROM_EMAIL || 'Hostel Portal <noreply@example.com>',
       to: complaint.user.email,
       subject: `Hostel Complaint Update [${status}]`,
       text:
@@ -272,7 +273,7 @@ app.post('/admin/update_status', async (req, res) => {
         `Your complaint (facility: ${complaint.type}, room: ${complaint.room}, details: ${complaint.details}) has been updated by the hostel admin.\n\n` +
         `New Status: ${status}\n\n` +
         `Thank you for helping us improve our hostel facilities.\n\n` +
-        `- NIT Goa Hostel Portal`
+        `- Hostel Portal`
     });
   } catch (e) {
     // You can log/handle failed emails here but do not block the update!
@@ -309,6 +310,6 @@ app.post('/complaints/:id/upvote', async (req, res) => {
 });
 
 
-app.listen(3000, () => {
-  console.log('Server running at http://localhost:3000');
+app.listen(process.env.PORT || 3000, () => {
+  console.log(`Server running at http://localhost:${process.env.PORT || 3000}`);
 });
